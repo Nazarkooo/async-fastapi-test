@@ -18,7 +18,7 @@ repos:
     rev: 7.3.0
     hooks:
       - id: flake8
-        exclude: ^(migrations/|.*tests/|src/alembic/)
+        exclude: ^(src/migrations/|.*tests/|src/alembic/)
         language_version: python3.12
 
   - repo: https://github.com/pre-commit/mirrors-mypy
@@ -30,7 +30,7 @@ repos:
           - sqlalchemy==2.0.44
           - pydantic-settings==2.11.0
           - types-PyYAML
-        exclude: ^(migrations/|.*tests/|src/alembic/)
+        exclude: ^(src/migrations/|.*tests/|src/alembic/)
         language_version: python3.12
 
   - repo: local
