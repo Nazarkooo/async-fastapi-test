@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     db_password: str
     db_user: str
     db_name: str
+    db_auto_create: bool = True
 
     # Server settings
     server_host: str = '127.0.0.1'
@@ -28,11 +29,19 @@ class Settings(BaseSettings):
     # CORS settings
     cors_allowed_origins: str = "https://web.orangegis.com,http://localhost:5173"
 
-    # Common
-    log_level: LogLevel = LogLevel.INFO
+    # Celery settings
+    celery_enabled: bool = False
+    celery_broker_url: str = "redis://localhost:6379/0"
+    celery_result_backend: str = "redis://localhost:6379/1"
+    celery_task_always_eager: bool = False
 
     # Folders
     app_root: Path = Path(__file__).parent.parent
+
+    # Common
+    log_level: LogLevel = LogLevel.INFO
+    static_dir_name: str = "static"
+    static_dir: Path = app_root.parent / static_dir_name
 
     model_config = SettingsConfigDict(
         env_file=Path(app_root.parent, '.env'),
